@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync - Attendance Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>EventSync</h1>
+        <p>Live Workshop Check-In System</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Attendance Dashboard</h2>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total Participants</h3>
+                <p id="totalParticipants">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Check-ins</h3>
+                <p id="totalCheckins">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Available Seats</h3>
+                <p id="availableSeats">0</p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>Participant Registration</h2>
+
+            <input type="text" id="name"
+                placeholder="Enter participant name">
+
+            <input type="email" id="email"
+                placeholder="Enter email address">
+
+            <button onclick="registerParticipant()">
+                Register Participant
+            </button>
+
+            <p id="registrationResult"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Create Workshop Session</h2>
+
+            <input type="text" id="sessionName"
+                placeholder="Enter session name">
+
+            <input type="number" id="capacity"
+                placeholder="Enter seat capacity">
+
+            <button onclick="createSession()">
+                Create Session
+            </button>
+
+            <p id="sessionResult"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Participant Check-In</h2>
+
+            <input type="text" id="participantCode"
+                placeholder="Enter participant code">
+
+            <input type="number" id="sessionId"
+                placeholder="Enter session ID">
+
+            <button onclick="checkIn()">
+                Check In
+            </button>
+
+            <p id="checkinResult"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Registered Participants</h2>
+            <button onclick="loadParticipants()">Refresh Participants</button>
+            <div id="participantList"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Session Attendance</h2>
+            <button onclick="loadAttendance()">Refresh Attendance</button>
+            <div id="attendanceList"></div>
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
